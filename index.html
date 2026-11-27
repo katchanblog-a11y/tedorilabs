@@ -1014,7 +1014,7 @@ function drawCompare(input, currentPay) {
 function drawOffers(segment, input) {
   const list = offersFor(segment, input);
   $('offers').innerHTML = list.map((o) =>
-    `<a class="offer" href="${o.url || 'javascript:void(0)'}" ${o.url ? 'target="_blank" rel="noopener sponsored"' : ''} data-offer="${o.id}">
+    `<a class="offer" href="${o.url || 'javascript:void(0)'}" ${o.url ? (o.internal ? '' : (o.external ? 'target="_blank" rel="noopener"' : 'target="_blank" rel="noopener sponsored"')) : ''} data-offer="${o.id}">
        <span class="nm">${o.label}</span><span class="ds">${o.note}</span>
      </a>`).join('') || '<p class="note">今の条件では、特にご案内はありません。</p>';
 

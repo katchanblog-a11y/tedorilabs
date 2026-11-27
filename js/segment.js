@@ -32,9 +32,16 @@ export function classify(r) {
 const OFFERS = {
   accounting_blue: {
     id: 'accounting_blue',
-    label: '青色申告に対応した会計ソフト',
-    note: '65万円控除を使うには複式簿記での記帳が必要です',
+    label: '青色申告に対応した会計ソフト（マネーフォワード）',
+    note: '65万円控除には複式簿記の帳簿が必要です。筆者もカード連携で使っています',
     url: 'https://px.a8.net/svt/ejp?a8mat=4BENDS+8I0UHM+4JGQ+BX3J6',
+    suppress: (r) => r.usesAccounting && r.usesAccounting !== 'none' && r.usesAccounting !== 'unknown',
+  },
+  accounting_yayoi: {
+    id: 'accounting_yayoi',
+    label: '1年目無料で始められる確定申告ソフト（弥生）',
+    note: '2027年3月15日までの申し込みで、やよいの青色申告オンラインは1年目が無料です',
+    url: 'https://px.a8.net/svt/ejp?a8mat=4BGO4L+5X584A+35XE+5YJRM',
     suppress: (r) => r.usesAccounting && r.usesAccounting !== 'none' && r.usesAccounting !== 'unknown',
   },
   accounting_invoice: {
@@ -61,13 +68,17 @@ const OFFERS = {
   kyosai: {
     id: 'kyosai',
     label: '小規模企業共済・iDeCo',
-    note: '掛金が全額所得控除の対象になります',
+    note: '掛金が全額所得控除の対象になります。いくら税金が減るかを解説しています',
+    url: './articles/kyosai-ideco',
+    internal: true,
     suppress: () => false,
   },
   business_card: {
     id: 'business_card',
-    label: '事業用クレジットカード',
-    note: '経費の記帳を分けると申告が楽になります',
+    label: '仕事の支払いをカードにまとめて記帳を楽にする',
+    note: 'カードと会計ソフトを連携すると、支払いが自動で帳簿に入ります',
+    url: './articles/biyoushi-keihi',
+    internal: true,
     suppress: () => false,
   },
   // 資金繰りが厳しい層には公的融資を先に出す。
@@ -75,14 +86,16 @@ const OFFERS = {
   public_loan: {
     id: 'public_loan',
     label: '日本政策金融公庫の融資制度',
-    note: '民間より低利で、創業期でも利用しやすい制度があります',
+    note: '民間より低利で、創業期でも利用しやすい制度があります（公式サイト）',
+    url: 'https://www.jfc.go.jp/',
+    external: true,
     suppress: () => false,
   },
 };
 
 const MAP = {
-  starter:        ['accounting_blue', 'business_card'],
-  growth:         ['accounting_blue', 'kyosai', 'business_card'],
+  starter:        ['accounting_blue', 'accounting_yayoi', 'business_card'],
+  growth:         ['accounting_blue', 'accounting_yayoi', 'kyosai', 'business_card'],
   taxable:        ['accountant', 'accounting_invoice', 'kyosai'],
   high:           ['accountant', 'incorporation', 'kyosai'],
   cashflow_watch: ['public_loan', 'accounting_blue'],
