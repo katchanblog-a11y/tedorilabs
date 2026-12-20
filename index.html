@@ -585,6 +585,11 @@ footer{text-align:center;padding:70px 0 0;font-size:11px;letter-spacing:.34em;te
 <section class="reveal" style="margin-top:96px">
   <div class="sec-head"><span class="sec-no fig">—</span><h2 class="sec-title">読みもの</h2></div>
   <div class="panel">
+    <a class="art" href="./articles/aoiro-75man">
+      <span class="art-kicker">青色申告</span>
+      <span class="art-title">2027年から青色申告の控除が最大75万円に｜業務委託の美容師が1月1日までにやること</span>
+      <span class="art-ds">2027年分から青色申告特別控除は最大75万円に。一方、紙で申告すると10万円まで下がります。75万円に必要な「優良な電子帳簿」は1月1日から対応ソフトで記帳する必要があります。</span>
+    </a>
     <a class="art" href="./articles/houjinka">
       <span class="art-kicker">法人化</span>
       <span class="art-title">業務委託の美容師の法人化はいつから得？かかる費用と判断の目安</span>
@@ -1041,11 +1046,23 @@ function drawCompare(input, currentPay) {
   }));
 }
 
-function drawOffers(segment, input) {
+function drawOffers(segment, input, salonPay) {
   const list = offersFor(segment, input);
+  // 白色・青色55万円の人には、青色65万円にしたときの手取りの差をその人の数字で見せる
+  const extra = {};
+  if (input.filingType !== 'blue65') {
+    const exp = input.expense + (salonPay || 0);
+    const base = calculate({ ...input, expense: exp });
+    const b65 = calculate({ ...input, filingType: 'blue65', expense: exp });
+    const d = Math.round((b65.netIncome - base.netIncome) / 1000) * 1000;
+    if (d >= 10000) {
+      extra.accounting_blue =
+        `この条件なら、青色申告の65万円控除（e-Tax）にすると手取りが年約${(d / 10000).toFixed(1)}万円増えます。`;
+    }
+  }
   $('offers').innerHTML = list.map((o) =>
     `<a class="offer" href="${o.url || 'javascript:void(0)'}" ${o.url ? (o.internal ? '' : (o.external ? 'target="_blank" rel="noopener"' : 'target="_blank" rel="noopener sponsored"')) : ''} data-offer="${o.id}">
-       <span class="nm">${o.label}</span><span class="ds">${o.note}</span>
+       <span class="nm">${o.internal || o.external ? '' : 'PR　'}${o.label}</span><span class="ds">${extra[o.id] || ''}${o.note}</span>
      </a>`).join('') || '<p class="note">今の条件では、特にご案内はありません。</p>';
 
   list.forEach((o) => send('/api/cta', { segment, slot:'result_primary', offer_id:o.id, action:'impression', simulation_id:lastSimId }));
@@ -1111,8 +1128,8 @@ $('run').addEventListener('click', async () => {
   drawDetail(r, input.expense, salonPay);
   drawCompare(input, salonPay);
 
+  drawOffers(segment, input, salonPay);
   await save(input, r, segment);
-  drawOffers(segment, input);
 
   document.querySelector('#result .reveal').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block:'start' });
 });

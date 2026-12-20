@@ -33,7 +33,7 @@ const OFFERS = {
   accounting_blue: {
     id: 'accounting_blue',
     label: '青色申告に対応した会計ソフト（マネーフォワード）',
-    note: '65万円控除には複式簿記の帳簿が必要です。筆者もカード連携で使っています',
+    note: 'クレジットカードの登録なしで1か月無料で試せます（自動で有料にはなりません）。筆者もカード連携で使っています',
     url: 'https://px.a8.net/svt/ejp?a8mat=4BENDS+8I0UHM+4JGQ+BX3J6',
     suppress: (r) => r.usesAccounting && r.usesAccounting !== 'none' && r.usesAccounting !== 'unknown',
   },
