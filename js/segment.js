@@ -30,13 +30,6 @@ export function classify(r) {
 // 出口の定義。priority が小さいほど上に出す。
 // suppress: この条件に当てはまる人には出さない（無駄打ちを消す）
 const OFFERS = {
-  accounting_blue: {
-    id: 'accounting_blue',
-    label: '青色申告に対応した会計ソフト（マネーフォワード）',
-    note: 'クレジットカードの登録なしで1か月無料で試せます（自動で有料にはなりません）。筆者もカード連携で使っています',
-    url: 'https://px.a8.net/svt/ejp?a8mat=4BENDS+8I0UHM+4JGQ+BX3J6',
-    suppress: (r) => r.usesAccounting && r.usesAccounting !== 'none' && r.usesAccounting !== 'unknown',
-  },
   accounting_yayoi: {
     id: 'accounting_yayoi',
     label: '1年目無料で始められる確定申告ソフト（弥生）',
@@ -46,9 +39,9 @@ const OFFERS = {
   },
   accounting_invoice: {
     id: 'accounting_invoice',
-    label: 'インボイス対応の会計ソフト',
+    label: 'インボイス対応の会計ソフト（弥生）',
     note: '課税事業者は消費税の申告が別途必要になります',
-    url: 'https://px.a8.net/svt/ejp?a8mat=4BENDS+8I0UHM+4JGQ+BX3J6',
+    url: 'https://px.a8.net/svt/ejp?a8mat=4BGO4L+5X584A+35XE+5YJRM',
     suppress: (r) => r.usesAccounting && r.usesAccounting !== 'none' && r.usesAccounting !== 'unknown',
   },
   accountant: {
@@ -94,11 +87,11 @@ const OFFERS = {
 };
 
 const MAP = {
-  starter:        ['accounting_blue', 'accounting_yayoi', 'business_card'],
-  growth:         ['accounting_blue', 'accounting_yayoi', 'kyosai', 'business_card'],
+  starter:        ['accounting_yayoi', 'business_card'],
+  growth:         ['accounting_yayoi', 'kyosai', 'business_card'],
   taxable:        ['accountant', 'accounting_invoice', 'kyosai'],
   high:           ['accountant', 'incorporation', 'kyosai'],
-  cashflow_watch: ['public_loan', 'accounting_blue'],
+  cashflow_watch: ['public_loan', 'accounting_yayoi'],
 };
 
 /**

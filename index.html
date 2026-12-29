@@ -1063,7 +1063,7 @@ function drawOffers(segment, input, salonPay) {
     const b65 = calculate({ ...input, filingType: 'blue65', expense: exp });
     const d = Math.round((b65.netIncome - base.netIncome) / 1000) * 1000;
     if (d >= 10000) {
-      extra.accounting_blue =
+      extra.accounting_yayoi =
         `この条件なら、青色申告の65万円控除（e-Tax）にすると手取りが年約${(d / 10000).toFixed(1)}万円増えます。`;
     }
   }
