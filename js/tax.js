@@ -53,6 +53,10 @@ const CONST = {
   DEPENDENT_DEDUCTION_INCOME: 380000,
   DEPENDENT_DEDUCTION_RESIDENT: 330000,
 
+  // 個人事業税（美容業・理容業＝第三種事業）。青色申告特別控除は差し引けない
+  BUSINESS_TAX_RATE: 0.05,
+  BUSINESS_TAX_DEDUCTION: 2900000,
+
   CONSUMPTION_RATE: 0.10,
   SIMPLIFIED_PURCHASE_RATE: 0.5, // 簡易課税・第五種（サービス業）
 };
@@ -122,6 +126,17 @@ export function pension(months = 12) {
   return CONST.PENSION_MONTHLY * months;
 }
 
+/**
+ * 個人事業税（1年分の概算）
+ * （売上 − 経費 − 事業主控除290万円）× 5％。課税標準は千円未満、税額は百円未満を切り捨て。
+ * 実際に払うのは翌年の8月と11月。
+ */
+export function businessTax(revenue, expense) {
+  const base = Math.max(0, revenue - expense - CONST.BUSINESS_TAX_DEDUCTION);
+  const taxable = Math.floor(base / 1000) * 1000;
+  return Math.floor((taxable * CONST.BUSINESS_TAX_RATE) / 100) * 100;
+}
+
 /** 消費税（簡易課税・サービス業を想定した概算） */
 export function consumptionTax(revenue, isTaxable) {
   if (!isTaxable) return 0;
@@ -184,7 +199,9 @@ export function calculate(input) {
   const resident = residentTax(taxableResident);
   const consumption = consumptionTax(revenue, !!input.isTaxableBusiness);
 
-  const totalBurden = income + resident + healthIns + pensionAmount + consumption;
+  const bizTax = businessTax(revenue, expense);
+
+  const totalBurden = income + resident + bizTax + healthIns + pensionAmount + consumption;
 
   // 掛金がなかった場合の所得税・住民税との差（掛金で減った税金）
   let taxSaved = 0;
@@ -202,6 +219,7 @@ export function calculate(input) {
     taxableIncome,
     incomeTax: income,
     residentTax: resident,
+    businessTax: bizTax,
     healthIns,
     pension: pensionAmount,
     consumptionTax: consumption,
